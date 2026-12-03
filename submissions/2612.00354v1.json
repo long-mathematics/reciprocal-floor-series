@@ -1,0 +1,14 @@
+{
+  "title": "Strict sign alternation for Kimberling's reciprocal floor series on $[1,2)$",
+  "identifier": "2612.00354",
+  "version": "2612.00354v1",
+  "version_url": "https://hexagonmath.org/abs/2612.00354v1",
+  "received_at_utc": "2026-12-03T19:31:45Z",
+  "status_at_check": "under_review",
+  "source_commit": "4efbd8a449779110006cf55036b2781e2d7cf7ab",
+  "source_path": "reciprocal-floor-series.tex",
+  "source_sha256": "82192b3d8dc68d16e780b9b6ee898dab802aabcc08a245510c0a2511317149aa",
+  "source_tree_sha256": "3517f25cf68af563175d8afc9a4842bf56a25a68bc46e6c3db4b910554d5fe8e",
+  "license": "CC BY 4.0",
+  "predecessor": "https://hexagonmath.org/abs/2612.00290v1"
+}
