@@ -29,6 +29,8 @@ Hexagon **2612.00354v1** was received on 2026-12-03 at 19:31:45 UTC. Its status 
 
 This is a follow-up to Wentao Tan’s Hexagon 2612.00290v1. Future updates to this paper should use Hexagon’s correction or revision operation for work **2612.00354**, preserving its identifier. The exact source and the server’s source-tree digest are recorded in the receipt.
 
+**For the next paper revision**, update the manuscript’s verifier link to point directly to [verify.py in long-mathematics](https://github.com/long-mathematics/reciprocal-floor-series/blob/main/verify.py). In the Hexagon version comments, link directly to the exact Git commit submitted for that revision using `https://github.com/long-mathematics/reciprocal-floor-series/tree/<commit>`.
+
 ## Reproduce the proof checks
 
 Run these commands in the repository root with Python 3 and a TeX installation that includes LaTeXmk.
