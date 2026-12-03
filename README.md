@@ -16,9 +16,9 @@ $$
 For $1\leq r<2$, the inequalities $(-1)^n c_n(r)>0$ hold for all $n$ exactly on two families of half-open intervals. For each integer $k\geq 1$ the intervals are
 
 $$
-\left[2-\frac{1}{2k},\;2-\frac{1}{2k+1}\right)
+\left[2-\frac{1}{2k}, 2-\frac{1}{2k+1}\right)
 \qquad\text{and}\qquad
-\left[\frac{8k-3}{6k-2},\;\frac{8k+1}{6k+1}\right).
+\left[\frac{8k-3}{6k-2}, \frac{8k+1}{6k+1}\right).
 $$
 
 Wentao Tan proved strict alternation and ratio convergence on the first upper interval, $[3/2,5/3)$. The extension covers the other upper intervals, the lower family accumulating at $4/3$, and all intervening gaps. The paper also gives uniform Lambert $W$ estimates at both accumulation points and shows why translating the sign intervals above two fails. [Tan’s original paper](https://hexagonmath.org/2612.00290v1)
@@ -33,6 +33,8 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build reciprocal-fl
 ```
 
 The verifier reproduces the five short-period rows of Table 1 and the eighteen parameter cells for the first lower interval. It uses exact fractions. The proof specifies why those finite calculations suffice at every later degree and for irrational parameters. The script also checks the coefficient obstructions by direct inversion at 490 rational slopes.
+
+Two steps of the proof matter for interpreting the computation. After the finite comparison in Table 1, the induction returns to the true forcing, whose coefficients are bounded below. Section 5.3 compares the shifted recurrence to the coefficients of a reciprocal polynomial. This proves divergence at the positive boundary and supplies the step needed for the unique dominant pole. Theorem 5 gives the lower-family ratio asymptotic throughout the intervals, including irrational parameters.
 
 ## Related research
 
