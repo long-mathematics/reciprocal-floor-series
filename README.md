@@ -16,9 +16,9 @@ $$
 For $1\leq r<2$, the inequalities $(-1)^n c_n(r)>0$ hold for all $n$ exactly on two families of half-open intervals. For each integer $k\geq 1$ the intervals are
 
 $$
-\left[2-\frac{1}{2k},\;2-\frac{1}{2k+1}\right)
+\left[2-\frac{1}{2k}, 2-\frac{1}{2k+1}\right)
 \qquad\text{and}\qquad
-\left[\frac{8k-3}{6k-2},\;\frac{8k+1}{6k+1}\right).
+\left[\frac{8k-3}{6k-2}, \frac{8k+1}{6k+1}\right).
 $$
 
 Wentao Tan proved strict alternation and ratio convergence on the first upper interval, $[3/2,5/3)$. The extension covers the other upper intervals, the lower family accumulating at $4/3$, and all intervening gaps. The paper also gives uniform Lambert $W$ estimates at both accumulation points and shows why translating the sign intervals above two fails. [Tan’s original paper](https://hexagonmath.org/2612.00290v1)
