@@ -34,6 +34,8 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build reciprocal-fl
 
 The verifier reproduces the five short-period rows of Table 1 and the eighteen parameter cells for the first lower interval. It uses exact fractions. The proof specifies why those finite calculations suffice at every later degree and for irrational parameters. The script also checks the coefficient obstructions by direct inversion at 490 rational slopes.
 
+Two steps of the proof matter for interpreting the computation. After the finite comparison in Table 1, the induction returns to the true forcing, whose coefficients are bounded below. Section 5.3 compares the shifted recurrence to the coefficients of a reciprocal polynomial. This proves divergence at the positive boundary and supplies the step needed for the unique dominant pole. Theorem 5 gives the lower-family ratio asymptotic throughout the intervals, including irrational parameters.
+
 ## Related research
 
 - Counting floor and ceiling jumps recursively gives a continued-fraction method for bivariate generating functions. A related investigation constructs four auxiliary nonnegative series (two at irrational slopes). A signed reciprocal still needs its own positivity argument. Sections 3–5 of the paper supply that argument here. [Bugeaud and Laurent on Hecke–Mahler series](https://arxiv.org/abs/2203.12901)
