@@ -1,0 +1,496 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,margin=1.03in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!55!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Kimberling's reciprocal floor series}
+\fancyhead[R]{\small Strict sign alternation}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\coef}[1]{[z^{#1}]}
+\newcommand{\pos}{\succeq 0}
+\title{Strict sign alternation for Kimberling's\\ reciprocal floor series on $[1,2)$}
+\author{Christopher D. Long}
+\date{December 3, 2026}
+\hypersetup{pdfauthor={Christopher D. Long},pdftitle={Strict sign alternation for Kimberling's reciprocal floor series on [1,2)}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine all real $r\in[1,2)$ for which the reciprocal of
+$\sum_{n\ge0}\lfloor(n+1)r\rfloor x^n$ has strictly alternating coefficients.
+The parameters form two families of half-open intervals accumulating at $2$
+and $4/3$. Tan proved alternation and convergence of successive coefficient
+ratios on the first interval of the upper family. We prove both conclusions on
+every interval and exhibit a finite obstruction at every excluded parameter.
+Counting the jumps of a floor sequence twice reduces the lower family to a
+recurrence with sparse signed forcing. Five rational polynomial divisions and
+one partition into eighteen cells complete its positivity proof. We also
+determine how the ratio limits approach $-1$ at both accumulation points and
+give examples illustrating the dependence on the integer part above $2$.
+\end{abstract}
+
+\section{The classification}
+For $r\ge1$, put
+\[
+ F_r(x)=\sum_{n\ge0}\fl{(n+1)r}x^n,\qquad
+ F_r(x)^{-1}=\sum_{n\ge0}c_n(r)x^n,\qquad a_n(r)=(-1)^n c_n(r).
+\]
+Kimberling asked about the signs and successive ratios at the golden ratio
+and on $[3/2,5/3)$ \cite{kim}. On this interval Tan \cite[Theorem 1]{tan}
+proved strict alternation, a Fibonacci lower bound for $a_n$, and a unique
+simple dominant pole for the reciprocal. Tan also certified 24 decimal places
+of the golden-ratio limit, established failure at $5/3$, and gave a
+counterexample to a separate proposed minimization. Our question is which other
+slopes support strict alternation.
+
+\begin{theorem}\label{thm:main}
+For $1\le r<2$, $a_n(r)>0$ for every $n\ge0$ if and only if $r$ lies in
+one of the following intervals, with $k\ge1$:
+\begin{align}
+ I_k&=\left[2-\frac1{2k},\ 2-\frac1{2k+1}\right),\label{eq:I}\\
+ J_{2k-1}&=\left[\frac{8k-3}{6k-2},\ \frac{8k+1}{6k+1}\right).\label{eq:J}
+\end{align}
+For each such $r$, $1/F_r(x)$ has a unique pole of least modulus, at
+$-\rho$ with $0<\rho<1$, and this pole is simple. There are $K>0$ and
+$R>\rho$ such that
+\[
+ a_n(r)=K\rho^{-n}+O(R^{-n}),\qquad
+ L(r):=\lim_{n\to\infty}\frac{c_{n+1}(r)}{c_n(r)}=-\rho^{-1}.
+\]
+\end{theorem}
+
+Tan's interval is exactly $I_1$. The next upper intervals are
+$[7/4,9/5)$ and $[11/6,13/7)$. The first two lower intervals are
+$[5/4,9/7)$ and $[13/10,17/13)$. All four listed left endpoints are
+included, and all four right endpoints are excluded. The theorem classifies
+strict alternation even when $r$ is irrational. Classification of ratio limits
+at all excluded parameters is a separate question.
+
+\section{Jump positions and a pole criterion}
+We use $A_r(z)=1/F_r(-z)$, $C(z)=(1+z)^2$, and $B_r(z)=C(z)F_r(-z)$.
+Write $U\pos$ for coefficientwise nonnegativity, and use $U\preceq V$ for
+$V-U\pos$. All identities below can first be read as formal series.
+The jump sums converge absolutely on every compact subset of the unit disk.
+
+If $r=M+\alpha$ with $M\ge1$ integral and $0<\alpha<1$, counting the
+levels reached by $\lfloor(n+1)\alpha\rfloor$ gives
+\begin{equation}\label{eq:first}
+ B_r(z)=M+(1+z)\sum_{j\ge1}(-z)^{\ce{j/\alpha}-1}.
+\end{equation}
+Indeed, a level $j$ contributes for exactly the indices $n\ge\ce{j/\alpha}-1$.
+Alternatively, write $r=M+1-1/t$ with $t>1$. The identity
+$\ce{(n+1)/t}=1+\#\{j\ge1:\lfloor jt\rfloor\le n\}$ yields
+\begin{equation}\label{eq:upper}
+ B_r(z)=M-z-(1+z)\sum_{j\ge1}(-z)^{\fl{jt}}.
+\end{equation}
+Both counts include the equality cases, which determine the endpoint
+convention in Theorem~\ref{thm:main}.
+
+\begin{lemma}\label{lem:pole}
+Suppose $A=P/(1-H)$, where $P,H$ are analytic on $|z|<g$ for some
+$0<g\le1$, $P\pos$, $P(0)>0$, $H\pos$, and $H(0)=0$. Suppose the support
+of $H$ has greatest common divisor one and
+$\lim_{x\uparrow g}H(x)>1$ (allowing infinity). Then $A$ has the
+coefficient asymptotic in Theorem~\ref{thm:main}, with $H(\rho)=1$ and
+$K=P(\rho)/(\rho H'(\rho))$. If every coefficient of $P$ is positive,
+so is every coefficient of $A$.
+\end{lemma}
+\begin{proof}
+$H$ increases strictly on $(0,g)$, so there is a unique $\rho\in(0,g)$ with
+$H(\rho)=1$ and $H'(\rho)>0$. For $|z|<\rho$, $|H(z)|\le H(|z|)<1$.
+At $z=\rho e^{i\theta}$, equality $H(z)=1$ requires $e^{in\theta}=1$
+for every $n$ in the support. The gcd condition forces $z=\rho$.
+Choose $R\in(\rho,g)$ with no further zero on or inside $|z|=R$,
+using isolation of zeros. Subtract $K/(1-z/\rho)$ and apply Cauchy's
+estimate on $|z|=R$. Finally $A=P\sum_{j\ge0}H^j\succeq P$.
+\end{proof}
+
+\section{The intervals accumulating at two}
+Take $M=1$ and $r\in[3/2,2)$. In \eqref{eq:upper}, set
+$t=(2-r)^{-1}=d+v$, $d=\lfloor t\rfloor\ge2$, $0\le v<1$.
+If $d$ is odd, the first jump contributes $+(1+z)z^d$ to $B_r$
+and the next jump starts in degree at least $2d$. Through degree $d+1$,
+\[
+ A_r=\frac{C}{1-z}-z^d\frac{(1+z)^3}{(1-z)^2}+O(z^{d+2}).
+\]
+Thus $a_{d+1}=4-5=-1$ throughout every odd cell.
+
+Suppose $d$ is even. Separate the first jump and collect the other terms
+of even and odd exponent in $z^d E$ and $z^d N$, respectively. Thus
+\[
+ N=\sum_{\substack{j\ge2\\ \lfloor jv\rfloor\ {\rm odd}}}
+      z^{(j-1)d+\fl{jv}},\qquad E\pos,
+ \qquad B_r=1-z-z^d(1+z)(1+E-N).
+\]
+With $G=1-z-z^d$, this is $B_r=G(1-H)$, where
+\[
+ H=z^d\left(S+\frac{(1+z)E}{G}\right),\qquad
+ S=\frac{z-(1+z)N}{G}.
+\]
+If $s_n=\coef{n} S$ and $s_n=0$ for $n<0$, then $s_0=0$ and
+$s_1=\cdots=s_d=1$. For $n\ge d+1$ the recurrence is
+$s_n=s_{n-1}+s_{n-d}-\coef{n}(1+z)N$. The terms of $N$ have gaps
+at least $d\ge2$ and its first possible term has degree $d+1$.
+The subtracted coefficient is at most one, so induction gives $s_n\ge1$
+for every $n\ge1$. In particular $H$ contains consecutive degrees.
+
+Let $g$ be the positive zero of $G$, so $g^d=1-g$. For each negative
+tail term the exponent is at least $(j-1)d+1$, whence
+\[
+ N(g)<\frac{g^{d+1}}{1-g^d}=1-g.
+\]
+The strict inequality holds also at $d=2$: if $v=0$ the sum is empty,
+and for $v>0$ some $\lfloor jv\rfloor$ exceeds one. Since
+$g\ge(\sqrt5-1)/2$ (evaluate $G$ there), $g-(1+g)N(g)>0$.
+Thus $S$ and $H$ diverge as $z\uparrow g$. The series $1/G$ is nonnegative
+and analytic for $|z|<g$, by its geometric expansion. Lemma~\ref{lem:pole}
+with $P=C/G$ proves all assertions on the even cells $I_k$.
+
+\section{A second jump count below three halves}
+For $1\le r<5/4$, the first four floors are $1,2,3,4$, giving $a_3=0$.
+For $4/3\le r<3/2$, the first three are $1,2,4$, giving $a_2=0$.
+On the remaining interval $[5/4,4/3)$ write
+\[
+ r=1+\frac1{3+1/t}=\frac{4t+1}{3t+1},\qquad
+ t=m+v,\quad m\ge1,\quad 0\le v<1,\quad q=3m+1,\quad h=q+2.
+\]
+A unit cell in $t$ maps increasingly onto
+$J_m=[(4m+1)/(3m+1),(4m+5)/(3m+4))$.
+
+\begin{lemma}\label{lem:second}
+With $Q=C(1+z^3)$, we have $A_r=Q/D$ where
+\begin{equation}\label{eq:lower}
+ D=1-z^4-C\sum_{k\ge1}(-z)^{kq+2+3\fl{kv}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $w=-z$ and $e_j=3j+\ce{j/t}-1$. Equation~\eqref{eq:first}
+gives $B_r=1+(1-w)\sum_{j\ge1}w^{e_j}$. The difference $e_{j+1}-e_j$
+is three except at $j=\lfloor kt\rfloor$, $k\ge1$, where it is four.
+At such a jump $\ce{j/t}=k$. Subtracting the same sum shifted by three yields
+\[
+ (1-w^3)\sum_{j\ge1}w^{e_j}
+ =w^3-(1-w)\sum_{k\ge1}w^{3\fl{kt}+k+2}.
+\]
+Now multiply $B_r$ by $1-w^3$ and substitute $\fl{kt}=km+\fl{kv}$.
+\end{proof}
+
+For even $m$, $q$ is odd. The first correction in $D$ is $+Cz^h$.
+Through degree $h+1$,
+\[
+ A_r=\frac Q{1-z^4}-z^h\frac{QC}{(1-z^4)^2}+O(z^{h+2}).
+\]
+The coefficients of the first term from degree four onward repeat
+$3,3,1,1$, beginning in residue class zero. The second fraction starts
+$1+4z$. It follows that $a_{q+2}=0$ when $m\equiv0\pmod4$ and
+$a_{q+3}=-3$ when $m\equiv2\pmod4$. These witnesses cover the whole cell.
+
+For odd $m$, $q$ is even. Define
+\[
+ N=\sum_{\substack{k\ge2\\\fl{kv}\ {\rm odd}}} z^{(k-1)q+3\fl{kv}},
+ \qquad E=\sum_{\substack{k\ge2\\\fl{kv}\ {\rm even}}} z^{(k-1)q+3\fl{kv}}.
+\]
+Then $D=1-z^4-z^h C(1+E-N)$. Starts of terms in $N$ are separated by
+at least $q$. The first possible start is $q+3$. We now show that the
+negative contribution can be absorbed coefficient by coefficient.
+
+\section{Positivity on the lower family}
+\subsection{The symmetric factorization for \texorpdfstring{$q\ge10$}{q at least 10}}
+Put
+\[
+ G=1-z^4-\tfrac12z^h C,\qquad S=\frac{C(1-2N)}{G},\qquad
+ H=z^h\left(\tfrac12 S+\frac{CE}{G}\right).
+\]
+Direct multiplication gives $D=G(1-H)$. Write $f_n=\coef{n}C(1-2N)$.
+With negative subscripts read as zero, the coefficients of $S$ satisfy
+\begin{equation}\label{eq:rec}
+ s_n=s_{n-4}+\tfrac12s_{n-h}+s_{n-h-1}+\tfrac12s_{n-h-2}+f_n.
+\end{equation}
+The negative forcing consists of disjoint blocks $(-2,-4,-2)$, so $f_n\ge-4$.
+
+\begin{lemma}\label{lem:seed}
+For $q=10,16,22,\ldots$, $s_n\ge0$ for every $n$ and $s_n\ge4$ for
+all sufficiently large $n$, uniformly in $v$ for fixed $q$.
+\end{lemma}
+\begin{proof}
+First take $q\ge40$. Up to degree $q+1$ the coefficients equal those
+of $C/(1-z^4)$, namely the repeated block $(1,2,1,0)$.
+In degrees $q+2$ through $q+5$ the only possible negative block starts
+at $q+3$. Inserting that block in \eqref{eq:rec} gives the following
+lower bounds whether or not it occurs:
+\[
+\begin{array}{c|rrrr}
+ q\bmod 4 &s_{q+2}&s_{q+3}&s_{q+4}&s_{q+5}\\ \hline
+ 0&3/2&0&0&2\\
+ 2&3/2&2&0&0
+\end{array}
+\]
+For $q+6\le n\le2q+2$ the forcing is zero. The last three delayed
+terms in \eqref{eq:rec} sample the initial four-periodic block, with
+weighted sum at least one. Thus $s_n\ge s_{n-4}+1$. This gives
+$s_n\ge4$ on $[q+18,2q+2]$ and $s_n\ge9$ on the last four indices
+of this interval, by iteration along each residue class.
+
+On $[2q+3,2q+21]$ only $k=3$ can give another negative block.
+Along each residue class modulo four the block therefore costs at most
+four in total. All other terms in the recurrence are nonnegative by
+induction, so $s_n\ge9-4=5$ here. From $n=2q+22$ onward all four
+delayed indices are at least $q+18$. If their values are at least four,
+\eqref{eq:rec} gives $s_n\ge3\cdot4-4=8$. This closes the induction.
+
+For the five smaller values use the coefficientwise bound
+\begin{equation}\label{eq:maj}
+ N\preceq U_q=\frac{z^{q+3}}{(1-z^q)(1-z^{2q+6})}.
+\end{equation}
+Indeed, if $\lfloor kv\rfloor=2j+1$ then $k\ge2j+2$ and its exponent
+is $(q+3)+j(2q+6)+(k-2j-2)q$. As $1/G\pos$, division with
+$N=U_q$ gives lower bounds $b_n$ for the true coefficients $s_n$.
+Table~\ref{tab:cert} records exact minima for $B=4q+25$.
+The last $q+6$ indices include all delays needed to start induction:
+after degree $B$ use \eqref{eq:rec} with the \emph{actual} $f_n\ge-4$.
+It follows again that every subsequent $s_n$ is at least four.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Finite lower bounds from $b_n=\coef{n} C(1-2U_q)/G$.
+The final column is the minimum for $B-q-5\le n\le B$.}
+\label{tab:cert}
+\begin{tabular}{rrrr}
+\toprule
+$q$&$B$&$\min_{0\le n\le B} b_n$&Final window\\
+\midrule
+10&65&0&$959/8$\\
+16&89&0&$717/4$\\
+22&113&0&$251$\\
+28&137&0&$288$\\
+34&161&0&$739/2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The first lower interval}
+For $q=4$, the asymmetric choice
+\[
+ G=1-z^4-z^6(1+z),\qquad
+ S=\frac{z+z^2-CN}{G},\qquad H=z^6\left(S+\frac{CE}{G}\right)
+\]
+again gives $D=G(1-H)$. Writing $f_n=\coef{n}(z+z^2-CN)$ now gives
+$s_n=s_{n-4}+s_{n-6}+s_{n-7}+f_n$ with $f_n\ge-2$.
+Through degree 25 only $k\le7$ can occur in $N$. All the floors
+$\lfloor kv\rfloor$ involved are constant on the half-open cells of
+$[0,1)$ cut out by fractions $j/k$, $0\le j<k\le7$. Evaluating at
+their 18 distinct left endpoints yields $s_n\ge0$ through degree 25.
+The column minima at degrees 19 through 25 are respectively
+\[
+ 2,\quad 4,\quad 4,\quad 4,\quad 6,\quad 7,\quad 6.
+\]
+Thereafter the recurrence gives $s_n\ge3\cdot2-2=4$ by induction.
+The appendix specifies both finite computations.
+
+\subsection{Divergence at the renewal boundary}
+In either factorization, write $G=1-\sum_i w_i z^i$ with $w_i>0$.
+The weights sum to three. Its unique positive zero $g$ lies in $(0,1)$,
+and $1/G\pos$ is analytic on $|z|<g$. In the symmetric case set $b=2$,
+and in the asymmetric case set $b=1$. Eventually $u_n=s_n-b\ge1$
+in both cases. The true forcing obeys $f_n\ge-2b$, so
+\[
+ u_n=\sum_i w_i u_{n-i}+f_n+2b\ \ge\ \sum_i w_i u_{n-i}.
+\]
+Take $M_0$ so large that all values $u_{M_0-i},\dots,u_{M_0}$ are
+at least one for every delay $i$. Comparison with the recurrence for
+$1/G$, initialized by its constant term one and zero in negative degrees,
+gives $u_{M_0+j}\ge\coef{j}(1/G)$ for all $j\ge0$. Hence $S(x)\to+\infty$
+as $x\uparrow g$, and $H$ diverges there as well. This comparison rules out
+cancellation of the positive zero of $G$ in $S$.
+
+The symmetric $H$ has positive coefficients at $h,h+1$, since $S$
+begins $1+2z$. The asymmetric $H$ has positive coefficients at $7,8$,
+since $S$ begins $z+z^2$. In both cases $P=Q/G$ has positive
+coefficients in every degree: $Q$ is positive in degrees $0,1,2,3$,
+and $1/G\succeq1/(1-z^4)$. Lemma~\ref{lem:pole} now applies to $A_r=P/(1-H)$.
+Together with the obstructions this proves Theorem~\ref{thm:main}.
+
+\section{How the ratio limit approaches minus one}
+Let $W$ be the positive real inverse of $w\mapsto we^w$.
+The approach to $-1$ has a logarithmic correction on both sides of the
+classification.
+\begin{theorem}\label{thm:scale}
+As $r\uparrow2$ through the intervals $I_k$, put $\delta=2-r$. Then
+\[
+ L(r)=-1-\delta W(2/\delta)+O\bigl(\delta^2\log^2(1/\delta)\bigr).
+\]
+As $r\uparrow4/3$ through the intervals $J_{2k-1}$, put $\delta=4/3-r$.
+Then
+\[
+ L(r)=-1-3\delta W\bigl(1/(3\delta)\bigr)
+       +O\bigl(\delta^2\log^2(1/\delta)\bigr).
+\]
+Both error bounds are uniform in the position within each interval.
+\end{theorem}
+\begin{proof}
+Write $p=d$ on the upper intervals and $p=q$ on the lower ones.
+The jump sums in \eqref{eq:upper} and \eqref{eq:lower} tend uniformly to
+zero on every compact subdisk as $p\to\infty$, by geometric domination.
+The remaining denominators tend respectively to $1-z$ and $1-z^4$.
+Their lack of a positive zero on $[0,1)$ gives $\rho\to1$ uniformly.
+Also $\rho<g$, where $g^d=1-g$ in the upper case and
+$g^{q+2}C(g)=2(1-g^4)$ in the symmetric lower case. These equations give
+$g\to1$ and $g^p\to0$. Thus $\rho^p\to0$ uniformly.
+
+After the first term the absolute tail of each jump sum at $\rho$ is bounded
+by its first term times $\rho^p/(1-\rho^p)$, since exponent gaps are at
+least $p$. The two zero equations therefore give, respectively,
+\[
+ 1-\rho=(1+\rho)\rho^d(1+O(\rho^d)),\qquad
+ 1-\rho^4=C(\rho)\rho^{q+2}(1+O(\rho^q)).
+\]
+In each case $1-\rho=K_0\rho^p(1+O(1-\rho))$, with $K_0=2$ or $1$.
+Set $y=-p\log\rho$. Since $1-\rho=(y/p)(1+O(y/p))$, we have
+$ye^y=K_0p(1+O(y/p))$. This first gives $y=O(\log p)$.
+Taking logarithms and using $(y+\log y)'\ge1$ then gives
+$y=W(K_0p)+O(\log p/p)$.
+Consequently $\rho^{-1}=1+W(K_0p)/p+O(\log^2p/p^2)$.
+Finally $d=\delta^{-1}-v$ and $q=(3\delta)^{-1}-3v$ in their respective
+cases. Replacing $p$ by the indicated real argument changes $W(K_0p)/p$
+by $O(\log p/p^2)$, using $W'(x)=W(x)/(x(1+W(x)))$.
+\end{proof}
+
+For comparison, taking $r\uparrow4/3$ first at each fixed coefficient gives
+$A_r\to Q/(1-z^4)$ by \eqref{eq:lower}. Its coefficients from degree four
+repeat $3,3,1,1$, so the corresponding signed successive ratios cycle
+through $-1,-1/3,-1,-3$. Theorem~\ref{thm:scale} takes the large-degree
+limit first. At $r=2$ itself, $1/F_2(x)=(1-x)^2/2$.
+
+\section{What changes above two}
+For $r=M+p/b$ with integers $M\ge1$ and $0<p<b$, grouping
+$j$ modulo $p$ in \eqref{eq:first} gives a polynomial denominator:
+\begin{equation}\label{eq:rat}
+ A_r(z)=\frac{C(z)(1-(-z)^b)}
+ {M(1-(-z)^b)+(1+z)\sum_{j=1}^p(-z)^{\ce{jb/p}-1}} .
+\end{equation}
+Two families survive for every integer part.
+\begin{proposition}
+For integral $M\ge1$, strict alternation and a unique simple dominant
+pole hold at $r=M+1-1/d$ for every even $d\ge2$, and at $r=M+1/4$.
+They also hold throughout a sufficiently small right neighborhood of
+each of these parameters. Nevertheless $a_9(13/5)=-959/1024$.
+\end{proposition}
+\begin{proof}
+At the first family \eqref{eq:upper} gives
+$A_r=C(1-z^d)/(M-z-(M+1)z^d)$. At the second, \eqref{eq:first}
+gives $A_r=C(1-z^4)/(M-z^3-(M+1)z^4)$. In either expression write
+the denominator as $D_0=M-z^s-(M+1)z^b$, with $(s,b)=(1,d)$
+or $(3,4)$. The decomposition
+\[
+ \frac{1-z^b}{D_0}=\frac1M\left(1+\frac{z^s+z^b}{D_0}\right)
+\]
+has nonnegative coefficients. Using all multiples of $s$ in the expansion
+of $1/D_0$ and all degrees from zero to two in $C$ gives strict positivity at
+every index. The nonconstant terms of $1-D_0/M$ have coprime degrees.
+Their sum at one exceeds one, so $D_0$ has a unique simple zero of least
+modulus $\rho\in(0,1)$ by the circle argument of Lemma~\ref{lem:pole}.
+The numerator is positive there. In the first family the growth factor
+$\lambda=1/\rho$ satisfies $M\lambda^d-\lambda^{d-1}=M+1$.
+
+For right stability fix one such $r_0$ and choose a radius $R\in(\rho,1)$
+with $F_{r_0}(-z)$ having just the one simple zero in $|z|\le R$.
+As $r\downarrow r_0$, each floor stabilizes, and the coefficients grow
+at most linearly, uniformly near $r_0$. Thus $F_r(-z)$ and its derivative
+converge uniformly on $|z|\le R$. Rouch\'e's theorem and reality give a
+single simple real zero $\rho_r\to\rho$. Subtraction of its pole gives,
+uniformly, $a_n(r)=K_r\rho_r^{-n}+O(R^{-n})$, since the remainder is
+uniformly bounded on $|z|=R$ and $K_r\to K_{r_0}>0$.
+This proves positivity for a common tail. The finitely many earlier
+coefficients coincide with those at $r_0$ for all sufficiently close
+$r\ge r_0$. Finally \eqref{eq:rat} at $13/5$ gives the stated ninth
+coefficient by division. Its fractional part $3/5$ also occurs at
+$8/5\in I_1$.
+\end{proof}
+
+A necessary restriction is available for every $M$. If
+$r=M+\alpha$, $0\le\alpha<1/4$ gives $a_3=0$, and $1/3\le\alpha<1/2$
+gives $a_3=-3/M^2$ by direct inversion through degree three.
+For $1/2\le\alpha<1$ put $d=\lfloor(1-\alpha)^{-1}\rfloor$.
+When $d$ is odd, \eqref{eq:upper} gives
+\[
+ a_{d+1}=\frac{(M+1)^2}{M^{d+2}}-\frac3{M^2}-\frac2{M^3}<0.
+\]
+Here $d\ge3$ and $(M+1)^2<M^2(3M+2)$ for $M\ge1$.
+Thus the remaining candidates have $1/4\le\alpha<1/3$ or lie in an
+even $d$ cell. A full classification for larger integer parts remains open
+in this analysis.
+
+\section{A connection with Beatty exponential sums}
+The exponent set in \eqref{eq:upper} is the Beatty set
+$\mathcal B_t=\{\lfloor jt\rfloor:j\ge1\}$. For irrational $t>1$,
+Alsalem \cite[Proposition 3.22]{alsalem} proves that
+\[
+ \frac1{\log X}\int_0^1\left|\sum_{n\in\mathcal B_t\cap[1,X]}
+                    e^{2\pi i n\theta}\right|\,d\theta\ \longrightarrow\ \infty .
+\]
+Replacing $z$ by $-z$ translates $\theta$ by $1/2$, preserving this
+integral. This identifies a boundary-norm result for the very jump
+polynomials occurring here. Recovering the sign of each coefficient
+of $1/F_r(-z)$ and locating its first pole inside the disk require other
+information. Our proof uses the spacing of the jumps and the recurrence
+for $S$. Bivariate floor sums and their continued-fraction transformations
+also occur in the Hecke--Mahler literature \cite{bl}.
+
+\appendix
+\section{Reproducing the finite certificates}\label{sec:certificate}
+Both divisions in Section 5 use the same elementary operation. Given
+the coefficients $f[0],\ldots,f[B]$ of the numerator and a denominator
+$1-\sum_i w_i z^i$, compute, in increasing order,
+\[
+ s[n]=f[n]+\sum_{i\le n}w_i s[n-i]\qquad(0\le n\le B).
+\]
+For Table~\ref{tab:cert}, initialize $f$ with the coefficients of $C$.
+For each $j,\ell\ge0$ with $a=q+3+j(2q+6)+\ell q\le B$, add
+$(-2,-4,-2)$ at positions $a,a+1,a+2$, discarding positions above $B$.
+Use the four weights from \eqref{eq:rec}. In the $q=4$ case initialize
+with $z+z^2$ for each distinct reduced fraction $j/k\in[0,1)$ with
+$k\le7$. For $i=2,\ldots,7$ with $\lfloor iv\rfloor$ odd, add
+$(-1,-2,-1)$ at $4(i-1)+3\lfloor iv\rfloor$ and its next two positions,
+truncating at 25. Divide with unit weights at $4,6,7$. All operations use
+integers or dyadic rationals. The finite windows verify the base cases for
+the infinite inductions, including every irrational slope in each cell.
+
+The accompanying \href{https://github.com/octonion/reciprocal-floor-series/blob/main/verify.py}{Python verifier}
+implements these instructions using the standard library. As a separate
+indexing check it also inverts the original series directly for all 490
+reduced slopes in $[1,2)$ of denominator at most 40, through degree 100
+or the stated obstruction, whichever is larger.
+
+\paragraph{Contribution and verification.}
+Christopher D. Long proposed the floor-trick approach and directed the
+investigation. OpenAI Codex assisted with developing and checking the proofs,
+reproducing the exact arithmetic, and writing the manuscript. The text is
+primarily AI-generated. The contributor reports having checked and understood
+some of the paper.
+
+\begin{thebibliography}{9}
+\bibitem{kim} C. Kimberling, All coefficients positive, Problem 5,
+\emph{Fibonacci Quarterly} \textbf{57}, no. 5 (2019), 171--172, notes on p. 175.
+See also \href{https://mathoverflow.net/q/258155}{MathOverflow 258155}
+and \href{https://mathoverflow.net/q/259821}{259821}.
+\bibitem{tan} W. Tan, \emph{Signs and ratio limits for Kimberling's reciprocal
+floor series}, \href{https://hexagonmath.org/2612.00290v1}{Hexagon 2612.00290v1} (2026).
+\bibitem{alsalem} A. E. Alsalem, \emph{A Proof of the Inverse and Strong
+Littlewood Conjectures}, \href{https://arxiv.org/abs/2612.03970v1}{arXiv:2612.03970v1} (2026).
+\bibitem{bl} Y. Bugeaud and M. Laurent, Transcendence and continued fraction
+expansion of values of Hecke--Mahler series, \emph{Acta Arithmetica}
+\textbf{209} (2023), 59--90. \href{https://arxiv.org/abs/2203.12901}{arXiv:2203.12901}.
+\end{thebibliography}
+\end{document}
