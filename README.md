@@ -25,7 +25,7 @@ Wentao Tan proved strict alternation and ratio convergence on the first upper in
 
 ## Hexagon submission
 
-Hexagon **2612.00354v1** was received on 2026-12-03 at 19:31:45 UTC. Its status at the repository check was **under review**. [Submission receipt](submissions/2612.00354v1.json) · [Exact submitted source](https://github.com/octonion/reciprocal-floor-series/blob/4efbd8a449779110006cf55036b2781e2d7cf7ab/reciprocal-floor-series.tex)
+Hexagon **2612.00354v1** was received on 2026-12-03 at 19:31:45 UTC. Its status at the repository check was **under review**. [Submission receipt](submissions/2612.00354v1.json) · [Exact submitted source](https://github.com/long-mathematics/reciprocal-floor-series/blob/4efbd8a449779110006cf55036b2781e2d7cf7ab/reciprocal-floor-series.tex)
 
 This is a follow-up to Wentao Tan’s Hexagon 2612.00290v1. Future updates to this paper should use Hexagon’s correction or revision operation for work **2612.00354**, preserving its identifier. The exact source and the server’s source-tree digest are recorded in the receipt.
 
