@@ -22,7 +22,7 @@
 \newcommand{\pos}{\succeq 0}
 \title{Strict sign alternation for Kimberling's\\ reciprocal floor series on $[1,2)$}
 \author{Christopher D. Long}
-\date{December 3, 2026}
+\date{December 3, 2026 \\ \small Repository revision of December 8, 2026}
 \hypersetup{pdfauthor={Christopher D. Long},pdftitle={Strict sign alternation for Kimberling's reciprocal floor series on [1,2)}}
 \begin{document}
 \maketitle
@@ -30,8 +30,8 @@
 We determine all real $r\in[1,2)$ for which the reciprocal of
 $\sum_{n\ge0}\lfloor(n+1)r\rfloor x^n$ has strictly alternating coefficients.
 The parameters form two families of half-open intervals accumulating at $2$
-and $4/3$. Tan proved alternation and convergence of successive coefficient
-ratios on the first interval of the upper family. We prove both conclusions on
+and $4/3$. On the first upper interval KoaOkano established alternation
+and Tan proved convergence of successive coefficient ratios. We prove both conclusions on
 every interval and exhibit a finite obstruction at every excluded parameter.
 Counting the jumps of a floor sequence twice reduces the lower family to a
 recurrence with sparse signed forcing. Five rational polynomial divisions and
@@ -47,9 +47,10 @@ For $r\ge1$, put
  F_r(x)^{-1}=\sum_{n\ge0}c_n(r)x^n,\qquad a_n(r)=(-1)^n c_n(r).
 \]
 Kimberling asked about the signs and successive ratios at the golden ratio
-and on $[3/2,5/3)$ \cite{kim}. On this interval Tan \cite[Theorem 1]{tan}
-proved strict alternation, a Fibonacci lower bound for $a_n$, and a unique
-simple dominant pole for the reciprocal. Tan also certified 24 decimal places
+and on $[3/2,5/3)$ \cite{kim}. On this interval KoaOkano's Lean proof
+\cite{koa} establishes positivity, strict increase and a Fibonacci lower
+bound for $a_n$. Tan \cite[Theorem 1]{tan} recovers the bound and proves
+the existence of a unique simple dominant pole for the reciprocal. Tan also certified 24 decimal places
 of the golden-ratio limit, established failure at $5/3$, and gave a
 counterexample to a separate proposed minimization. Our question is which other
 slopes support strict alternation.
@@ -70,7 +71,7 @@ $R>\rho$ such that
 \]
 \end{theorem}
 
-Tan's interval is exactly $I_1$. The next upper intervals are
+The earlier interval is exactly $I_1$. The next upper intervals are
 $[7/4,9/5)$ and $[11/6,13/7)$. The first two lower intervals are
 $[5/4,9/7)$ and $[13/10,17/13)$. All four listed left endpoints are
 included, and all four right endpoints are excluded. The theorem classifies
@@ -451,7 +452,7 @@ truncating at 25. Divide with unit weights at $4,6,7$. All operations use
 integers or dyadic rationals. The finite windows verify the base cases for
 the infinite inductions, including every irrational slope in each cell.
 
-The accompanying \href{https://github.com/octonion/reciprocal-floor-series/blob/main/verify.py}{Python verifier}
+The accompanying \href{https://github.com/long-mathematics/reciprocal-floor-series/blob/main/verify.py}{Python verifier}
 implements these instructions using the standard library. As a separate
 indexing check it also inverts the original series directly for all 490
 reduced slopes in $[1,2)$ of denominator at most 40, through degree 100
@@ -469,7 +470,9 @@ some of the paper.
 \emph{Fibonacci Quarterly} \textbf{57}, no. 5 (2019), 171--172, notes on p. 175.
 See also \href{https://mathoverflow.net/q/258155}{MathOverflow 258155}
 and \href{https://mathoverflow.net/q/259821}{259821}.
+\bibitem{koa} KoaOkano, \emph{Lean proof for OEIS A288233}, November 2026.
+See \href{https://github.com/lefttosolve2/open-math-agents/blob/d110bfce22abf3ce17fc242b7173ac68d7136a90/proofs/oeis-a288233.lean\#L84-L96}{\texttt{FloorReciprocal.monotone} and its induction bound}.
 \bibitem{tan} W. Tan, \emph{Signs and ratio limits for Kimberling's reciprocal
-floor series}, \href{https://hexagonmath.org/2612.00290v1}{Hexagon 2612.00290v1} (2026).
+floor series}, \href{https://hexagonmath.org/2612.00290v2}{Hexagon 2612.00290v2} (2026).
 \end{thebibliography}
 \end{document}
