@@ -1,8 +1,10 @@
 # Kimberling’s reciprocal floor series
 
-[Read the paper (PDF)](output/pdf/reciprocal-floor-series.pdf) · [LaTeX source](reciprocal-floor-series.tex) · [Exact certificate verifier](verify.py)
+[Read the revised paper (PDF)](output/pdf/reciprocal-floor-series.pdf) · [LaTeX source](reciprocal-floor-series.tex) · [Exact certificate verifier](verify.py)
 
-Christopher D. Long, December 2026. The paper classifies strict sign alternation of the reciprocal floor series for every real parameter in $[1,2)$. It gives a finite obstruction for each excluded parameter and proves convergence of successive coefficient ratios on every included interval.
+Christopher D. Long · GitHub revision, 8 December 2026. The paper classifies strict sign alternation of the reciprocal floor series for every real parameter in $[1,2)$. It gives a finite obstruction for each excluded parameter and proves convergence of successive coefficient ratios on every included interval.
+
+[Proof audit and first obstructions](AUDIT.md) · [Continued-fraction recursions for the jumps](REDUCTION.md) · [Hexagon v1](https://hexagonmath.org/2612.00354v1)
 
 ## The result
 
@@ -21,27 +23,30 @@ $$
 \left[\frac{8k-3}{6k-2}, \frac{8k+1}{6k+1}\right).
 $$
 
-Wentao Tan proved strict alternation and ratio convergence on the first upper interval, $[3/2,5/3)$. The extension covers the other upper intervals, the lower family accumulating at $4/3$, and all intervening gaps. The paper also gives uniform Lambert $W$ estimates at both accumulation points and shows why translating the sign intervals above two fails. [Tan’s original paper](https://hexagonmath.org/2612.00290v1)
+On the first upper interval, $[3/2,5/3)$, [KoaOkano](https://github.com/lefttosolve2/open-math-agents/blob/d110bfce22abf3ce17fc242b7173ac68d7136a90/proofs/oeis-a288233.lean#L84-L96) established positivity, strict increase and the Fibonacci lower bound. [Wentao Tan](https://hexagonmath.org/2612.00290v2) recovered the bound and proved the dominant-pole and ratio results. This paper covers the remaining upper intervals, the lower family accumulating at $4/3$, and all intervening gaps. It gives uniform Lambert $W$ estimates at both accumulation points and shows why translating the sign intervals above two fails.
 
 ## Hexagon submission
 
-Hexagon **2612.00354v1** was received on 2026-12-03 at 19:31:45 UTC. Its status at the repository check was **under review**. [Submission receipt](submissions/2612.00354v1.json) · [Exact submitted source](https://github.com/long-mathematics/reciprocal-floor-series/blob/4efbd8a449779110006cf55036b2781e2d7cf7ab/reciprocal-floor-series.tex)
+[Hexagon 2612.00354v1](https://hexagonmath.org/2612.00354v1) is public. The [receipt](submissions/2612.00354v1.json) records its original review status on 3 December. The [exact submitted files](https://github.com/long-mathematics/reciprocal-floor-series/tree/4efbd8a449779110006cf55036b2781e2d7cf7ab) and [public PDF](https://hexagonmath.org/pdf/2612.00354v1) remain available.
 
-This is a follow-up to Wentao Tan’s Hexagon 2612.00290v1. Future updates to this paper should use Hexagon’s correction or revision operation for work **2612.00354**, preserving its identifier. The exact source and the server’s source-tree digest are recorded in the receipt.
-
-**For the next paper revision**, update the manuscript’s verifier link to point directly to [verify.py in long-mathematics](https://github.com/long-mathematics/reciprocal-floor-series/blob/main/verify.py). In the Hexagon version comments, link directly to the exact Git commit submitted for that revision using `https://github.com/long-mathematics/reciprocal-floor-series/tree/<commit>`.
+The GitHub revision corrects prior credit following Tan’s v2 and links directly to the verifier under `long-mathematics`. The [companion note](REDUCTION.md) treats floor and ceiling jumps, rational ties and weighted recursions separately from the paper. No new Hexagon version has been submitted. A future revision should retain work identifier `2612.00354` and link the exact submitted Git commit in its version comments.
 
 ## Reproduce the proof checks
 
-Run these commands in the repository root with Python 3 and a TeX installation that includes LaTeXmk.
+Run these commands from the repository root with Python 3.9 or newer. All three scripts use only the standard library.
 
 ```bash
 python3 verify.py
-latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build reciprocal-floor-series.tex
+python3 audit.py
+python3 check_reduction.py
 ```
 
-The verifier reproduces the five short-period rows of Table 1 and the eighteen parameter cells for the first lower interval. It uses exact fractions. The proof specifies why those finite calculations suffice at every later degree and for irrational parameters. The script also checks the coefficient obstructions by direct inversion at 490 rational slopes.
+| Check | Scope |
+| --- | --- |
+| [Original verifier](verify.py) | Five short periods, 18 exceptional cells, 490 rational slopes and the counterexample at $13/5$ |
+| [Independent arithmetic](audit.py) | Truncated geometric products and all 3,144 parameter cells through degree 100 |
+| [Jump recursions](check_reduction.py) | Total degree 32 at 489 rational slopes and five quadratic irrational slopes |
 
-Two steps of the proof matter for interpreting the computation. After the finite comparison in Table 1, the induction returns to the true forcing, whose coefficients are bounded below. Section 5.3 compares the shifted recurrence to the coefficients of a reciprocal polynomial. This proves divergence at the positive boundary and supplies the step needed for the unique dominant pole. Theorem 5 gives the lower-family ratio asymptotic throughout the intervals, including irrational parameters.
+`make verify` runs all three and compares the results with the [saved output](verification.txt). The [audit](AUDIT.md) explains why the finite windows start infinite inductions and how the positive pole is isolated. To rebuild the PDF with LaTeXmk, run `make paper`.
 
 The manuscript is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its contribution statement records the human floor-trick idea, Codex’s role in the proof and writing, and the scope of human review.
