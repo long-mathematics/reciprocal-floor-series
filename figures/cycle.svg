@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="350" viewBox="0 0 960 350" role="img" aria-labelledby="title desc">
+<title id="title">A shared beginning, then a zero</title>
+<desc id="desc">For r = 13/10 and 17/13, the signed coefficients coincide up to index 11. At index 15 the second slope reaches zero and the first gives 6.</desc>
+<defs><pattern id="stripe" patternUnits="userSpaceOnUse" width="9" height="9"><rect width="9" height="9" fill="#e97c70"/><path d="M-1 1L1 -1M0 9L9 0M8 10L10 8" stroke="#9e4e51" stroke-width="2"/></pattern></defs>
+<rect width="960" height="350" rx="16" fill="#101e30"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="38.00" y="44" font-size="25" font-weight="700" fill="#f2f6fc" text-anchor="start">A shared beginning, then a zero</text>
+<rect x="541.000" y="28" width="19.000" height="16" fill="#91baff"/>
+<text x="569.00" y="43" font-size="19" font-weight="400" fill="#f2f6fc" text-anchor="start">Both</text>
+<rect x="663.000" y="28" width="19.000" height="16" fill="#43d5b5"/>
+<text x="691.00" y="43" font-size="19" font-weight="400" fill="#f2f6fc" text-anchor="start">13/10</text>
+<rect x="797.000" y="28" width="19.000" height="16" fill="#ff8874"/>
+<text x="825.00" y="43" font-size="19" font-weight="400" fill="#f2f6fc" text-anchor="start">17/13</text>
+<text x="38.00" y="80" font-size="17" font-weight="400" fill="#b9cce0" text-anchor="start">Signed coefficient</text>
+<path d="M53 259H920" stroke="#b9cce0" stroke-width="1.5" fill="none"/>
+<text x="36.00" y="265" font-size="17" font-weight="400" fill="#b9cce0" text-anchor="middle">0</text>
+<path d="M53 205H920" stroke="#38516a" stroke-width="1.5" fill="none"/>
+<text x="36.00" y="211" font-size="17" font-weight="400" fill="#b9cce0" text-anchor="middle">3</text>
+<path d="M53 151H920" stroke="#38516a" stroke-width="1.5" fill="none"/>
+<text x="36.00" y="157" font-size="17" font-weight="400" fill="#b9cce0" text-anchor="middle">6</text>
+<path d="M53 97H920" stroke="#38516a" stroke-width="1.5" fill="none"/>
+<text x="36.00" y="103" font-size="17" font-weight="400" fill="#b9cce0" text-anchor="middle">9</text>
+<text x="82.00" y="310" font-size="17" font-weight="400" fill="#f2f6fc" text-anchor="middle">0</text>
+<rect x="68.000" y="241" width="28.000" height="18" fill="#91baff"/>
+<text x="132.00" y="310" font-size="17" font-weight="400" fill="#f2f6fc" text-anchor="middle">1</text>
+<rect x="118.000" y="223" width="28.000" height="36" fill="#91baff"/>
+<text x="182.00" y="310" font-size="17" font-weight="400" fill="#f2f6fc" text-anchor="middle">2</text>
+<rect x="168.000" y="241" width="28.000" height="18" fill="#91baff"/>
+<text x="232.00" y="310" font-size="17" font-weight="400" fill="#f2f6fc" text-anchor="middle">3</text>
+<rect x="218.000" y="241" width="28.000" height="18" fill="#91baff"/>
+<text x="282.00" y="310" font-size="17" font-weight="400" fill="#f2f6fc" text-anchor="middle">4</text>
+<rect x="268.000" y="205" width="28.000" height="54" fill="#91baff"/>
+<text x="332.00" y="310" font-size="17" font-weight="400" fill="#f2f6fc" text-anchor="middle">5</text>
+<rect x="318.000" y="205" width="28.000" height="54" fill="#91baff"/>
+<text x="382.00" y="310" font-size="17" font-weight="400" fill="#f2f6fc" text-anchor="middle">6</text>
+<rect x="368.000" y="241" width="28.000" height="18" fill="#91baff"/>
+<text x="432.00" y="310" font-size="17" font-weight="400" fill="#f2f6fc" text-anchor="middle">7</text>
+<rect x="418.000" y="241" width="28.000" height="18" fill="#91baff"/>
+<text x="482.00" y="310" font-size="17" font-weight="400" fill="#f2f6fc" text-anchor="middle">8</text>
+<rect x="468.000" y="205" width="28.000" height="54" fill="#91baff"/>
+<text x="532.00" y="310" font-size="17" font-weight="400" fill="#f2f6fc" text-anchor="middle">9</text>
+<rect x="518.000" y="205" width="28.000" height="54" fill="#91baff"/>
+<text x="582.00" y="310" font-size="17" font-weight="400" fill="#f2f6fc" text-anchor="middle">10</text>
+<rect x="568.000" y="241" width="28.000" height="18" fill="#91baff"/>
+<text x="632.00" y="310" font-size="17" font-weight="400" fill="#f2f6fc" text-anchor="middle">11</text>
+<rect x="618.000" y="241" width="28.000" height="18" fill="#91baff"/>
+<text x="682.00" y="310" font-size="17" font-weight="400" fill="#f2f6fc" text-anchor="middle">12</text>
+<rect x="664.000" y="187" width="16.000" height="72" fill="#43d5b5"/>
+<rect x="684.000" y="205" width="16.000" height="54" fill="#ff8874"/>
+<text x="732.00" y="310" font-size="17" font-weight="400" fill="#f2f6fc" text-anchor="middle">13</text>
+<rect x="714.000" y="133" width="16.000" height="126" fill="#43d5b5"/>
+<rect x="734.000" y="205" width="16.000" height="54" fill="#ff8874"/>
+<text x="782.00" y="310" font-size="17" font-weight="400" fill="#f2f6fc" text-anchor="middle">14</text>
+<rect x="764.000" y="133" width="16.000" height="126" fill="#43d5b5"/>
+<rect x="784.000" y="241" width="16.000" height="18" fill="#ff8874"/>
+<text x="832.00" y="310" font-size="17" font-weight="400" fill="#f2f6fc" text-anchor="middle">15</text>
+<rect x="814.000" y="151" width="16.000" height="108" fill="#43d5b5"/>
+<circle cx="842.00" cy="259.00" r="6" fill="#ff8874" stroke="#101e30" stroke-width="1.4"/>
+<text x="882.00" y="310" font-size="17" font-weight="400" fill="#f2f6fc" text-anchor="middle">16</text>
+<rect x="864.000" y="79" width="16.000" height="180" fill="#43d5b5"/>
+<rect x="884.000" y="259" width="16.000" height="18" fill="#ff8874"/>
+<path d="M268 188v-8h178v8" stroke="#91baff" stroke-width="1.5" fill="none"/>
+<text x="357.00" y="168" font-size="18" font-weight="700" fill="#91baff" text-anchor="middle">3, 3, 1, 1</text>
+<path d="M468 188v-8h178v8" stroke="#91baff" stroke-width="1.5" fill="none"/>
+<text x="557.00" y="168" font-size="18" font-weight="700" fill="#91baff" text-anchor="middle">3, 3, 1, 1</text>
+<path d="M657 70V282" stroke="#b9cce0" stroke-width="1.2" fill="none" stroke-dasharray="4 6"/>
+<text x="641.00" y="84" font-size="17" font-weight="400" fill="#b9cce0" text-anchor="end">First difference</text>
+<text x="842.00" y="243" font-size="18" font-weight="700" fill="#ff8874" text-anchor="middle">0</text>
+<text x="482.00" y="336" font-size="17" font-weight="400" fill="#b9cce0" text-anchor="middle">Coefficient index n</text>
+</g>
+</svg>

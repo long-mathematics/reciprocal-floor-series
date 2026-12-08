@@ -18,3 +18,10 @@ comparison:
 	latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -outdir=build -interaction=nonstopmode -halt-on-error tan-comparison.tex
 	mkdir -p output/pdf
 	cp build/tan-comparison.pdf output/pdf/
+
+.PHONY: figures check-figures
+figures:
+	python3 figures.py
+
+check-figures:
+	python3 figures.py --check

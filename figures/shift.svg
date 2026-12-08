@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="278" viewBox="0 0 960 278" role="img" aria-labelledby="title desc">
+<title id="title">Same fractional part, different signs</title>
+<desc id="desc">The entire interval from 3/2 up to 5/3 passes. One unit higher, failure begins at 13/5 and alternating bands accumulate at 8/3.</desc>
+<defs><pattern id="stripe" patternUnits="userSpaceOnUse" width="9" height="9"><rect width="9" height="9" fill="#e97c70"/><path d="M-1 1L1 -1M0 9L9 0M8 10L10 8" stroke="#9e4e51" stroke-width="2"/></pattern></defs>
+<rect width="960" height="278" rx="16" fill="#101e30"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="38.00" y="44" font-size="25" font-weight="700" fill="#f2f6fc" text-anchor="start">Same fractional part, different signs</text>
+<rect x="612.000" y="27" width="28.000" height="17" fill="#43d5b5"/>
+<text x="651.00" y="42" font-size="19" font-weight="400" fill="#f2f6fc" text-anchor="start">Alternates</text>
+<rect x="787.000" y="27" width="28.000" height="17" fill="url(#stripe)"/>
+<text x="826.00" y="42" font-size="19" font-weight="400" fill="#f2f6fc" text-anchor="start">Fails</text>
+<rect x="154.000" y="83" width="746.000" height="38" fill="#43d5b5"/>
+<rect x="154.000" y="182" width="746.000" height="38" fill="url(#stripe)"/>
+<rect x="154.000" y="182" width="447.600" height="38" fill="#43d5b5"/>
+<rect x="713.500" y="182" width="50.864" height="38" fill="#43d5b5"/>
+<rect x="793.429" y="182" width="18.807" height="38" fill="#43d5b5"/>
+<rect x="825.400" y="182" width="9.730" height="38" fill="#43d5b5"/>
+<rect x="842.615" y="182" width="5.936" height="38" fill="#43d5b5"/>
+<rect x="853.375" y="182" width="3.996" height="38" fill="#43d5b5"/>
+<rect x="860.737" y="182" width="2.873" height="38" fill="#43d5b5"/>
+<rect x="866.091" y="182" width="2.164" height="38" fill="#43d5b5"/>
+<rect x="870.160" y="182" width="1.689" height="38" fill="#43d5b5"/>
+<rect x="873.357" y="182" width="1.355" height="38" fill="#43d5b5"/>
+<rect x="875.935" y="182" width="1.111" height="38" fill="#43d5b5"/>
+<rect x="878.059" y="182" width="0.927" height="38" fill="#43d5b5"/>
+<rect x="879.838" y="182" width="0.786" height="38" fill="#43d5b5"/>
+<rect x="881.350" y="182" width="0.674" height="38" fill="#43d5b5"/>
+<rect x="882.651" y="182" width="0.585" height="38" fill="#43d5b5"/>
+<rect x="883.783" y="182" width="0.512" height="38" fill="#43d5b5"/>
+<rect x="884.776" y="182" width="0.452" height="38" fill="#43d5b5"/>
+<rect x="885.654" y="182" width="0.402" height="38" fill="#43d5b5"/>
+<rect x="886.436" y="182" width="0.360" height="38" fill="#43d5b5"/>
+<rect x="887.138" y="182" width="0.324" height="38" fill="#43d5b5"/>
+<rect x="887.770" y="182" width="0.294" height="38" fill="#43d5b5"/>
+<rect x="888.344" y="182" width="0.267" height="38" fill="#43d5b5"/>
+<rect x="888.866" y="182" width="11.134" height="38" fill="#89969e"/>
+<text x="39.00" y="109" font-size="22" font-weight="700" fill="#f2f6fc" text-anchor="start">M = 1</text>
+<path d="M154.00 121v7" stroke="#b9cce0" stroke-width="1.5" fill="none"/>
+<text x="154.00" y="149" font-size="18" font-weight="400" fill="#f2f6fc" text-anchor="middle">3/2</text>
+<path d="M601.60 121v7" stroke="#b9cce0" stroke-width="1.5" fill="none"/>
+<text x="601.60" y="149" font-size="18" font-weight="400" fill="#f2f6fc" text-anchor="middle">8/5</text>
+<path d="M900.00 121v7" stroke="#b9cce0" stroke-width="1.5" fill="none"/>
+<text x="900.00" y="149" font-size="18" font-weight="400" fill="#f2f6fc" text-anchor="middle">5/3</text>
+<text x="39.00" y="208" font-size="22" font-weight="700" fill="#f2f6fc" text-anchor="start">M = 2</text>
+<path d="M154.00 220v7" stroke="#b9cce0" stroke-width="1.5" fill="none"/>
+<text x="154.00" y="248" font-size="18" font-weight="400" fill="#f2f6fc" text-anchor="middle">5/2</text>
+<path d="M601.60 220v7" stroke="#b9cce0" stroke-width="1.5" fill="none"/>
+<text x="601.60" y="248" font-size="18" font-weight="400" fill="#f2f6fc" text-anchor="middle">13/5</text>
+<path d="M713.50 220v7" stroke="#b9cce0" stroke-width="1.5" fill="none"/>
+<text x="713.50" y="248" font-size="18" font-weight="400" fill="#f2f6fc" text-anchor="middle">21/8</text>
+<path d="M764.36 220v7" stroke="#b9cce0" stroke-width="1.5" fill="none"/>
+<text x="764.36" y="248" font-size="18" font-weight="400" fill="#f2f6fc" text-anchor="middle">29/11</text>
+<path d="M900.00 220v7" stroke="#b9cce0" stroke-width="1.5" fill="none"/>
+<text x="900.00" y="248" font-size="18" font-weight="400" fill="#f2f6fc" text-anchor="middle">8/3</text>
+<path d="M601.60 73v54" stroke="#101e30" stroke-width="5" fill="none"/>
+<path d="M601.60 73v54" stroke="#ffd37c" stroke-width="2.5" fill="none"/>
+<circle cx="601.60" cy="102.00" r="6" fill="#ffd37c" stroke="#101e30" stroke-width="1.4"/>
+<path d="M601.60 172v54" stroke="#101e30" stroke-width="5" fill="none"/>
+<path d="M601.60 172v54" stroke="#ffd37c" stroke-width="2.5" fill="none"/>
+<circle cx="601.60" cy="201.00" r="6" fill="#ffd37c" stroke="#101e30" stroke-width="1.4"/>
+</g>
+</svg>
