@@ -4,6 +4,7 @@ verify:
 	python3 verify.py > "$$t"; \
 	python3 audit.py >> "$$t"; \
 	python3 check_reduction.py >> "$$t"; \
+	python3 check_weights.py >> "$$t"; \
 	diff -u verification.txt "$$t"; cat "$$t"
 
 paper:

@@ -10,3 +10,6 @@ Degree 100: 3144 half-open cells, 2010 with an obstruction by this degree.
 Tan v2: golden-ratio enclosure, degree-12 comparison and endpoint prefix passed.
 Four series agree through total degree 32 at 489 rational slopes.
 Four- and two-series reductions agree at five quadratic irrational slopes.
+Euler derivatives through order 2 agree at 450 nonterminal rational slopes.
+Derivative and truncation checks passed at five quadratic slopes through degree 32.
+Affine offsets checked for denominators 2 through 12 and intercepts -5 through 5.

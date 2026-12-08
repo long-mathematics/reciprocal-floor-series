@@ -88,3 +88,58 @@ Each derivative preserves the degrees of surviving monomials. The product rule a
 These are bounds on the number of expressions. The slope orbit may be infinite. A signed target still needs an identity exhibiting it as a nonnegative combination.
 
 [Exact checks](check_reduction.py) compare both recursions to the defining series, including terminal slopes and the signed differences. The irrational tests use integer square roots for the positive roots of $\theta^2+a\theta=1$.
+
+## Exact stopping and error estimates
+
+The same proof works for a sequence of vector equations
+$F_j=B_j+M_j(F_{j+1}\circ\Phi_j)$ of fixed dimension. Assume all entries of $B_j,M_j$ are nonnegative formal series, each entry of $M_j$ has zero constant term, and each substitution coordinate is a nonconstant monomial with nonnegative exponents. The transfer $L_j H=M_j(H\circ\Phi_j)$ raises the minimum total degree by at least one. In the expansion
+
+```math
+F_0=\sum_{k=0}^{N-1} L_0\cdots L_{k-1} B_k + L_0\cdots L_{N-1}F_N
+```
+
+the empty product is the identity. The partial sums increase coefficientwise. Each degree stabilizes, and the same construction starting at any level gives a solution. The remainder estimate applied to a difference proves uniqueness.
+
+For our four streams the gain is at least the sum $A$ of the partial quotients used before cutting off the tail. Let $H^{[N]}$ denote any one of the four streams with the remaining vector set to zero after $N$ nonterminal steps. Each defining series has coefficients in $\lbrace 0,1\rbrace$. Its omitted coefficients therefore lie between zero and one and vanish below degree $A$. For $|X|,|Y|\le r<1$ this gives
+
+```math
+|H-H^{[N]}|\le \sum_{m\ge A}(m+1)r^m
+=\frac{r^A((A+1)-Ar)}{(1-r)^2}.
+```
+
+The degree guarantee also applies after Euler differentiation. For derivative order $d$ one may multiply each summand by $m^d$ to bound the analytic error. For a rational slope one may instead finish at its exact terminal expression.
+
+## Coefficients allowed in a positive representation
+
+Allow coefficients built by sums and products from nonnegative rational polynomials and factors $(1-X^iY^j)^{-1}$ with $i,j\ge0$ and $i+j>0$. These expressions stay in the class under the monomial substitutions and Euler derivatives. For example,
+
+```math
+D_X(1-X^iY^j)^{-1}=iX^iY^j(1-X^iY^j)^{-2}.
+```
+
+An identity expressing a target as a polynomial of degree at most $k$ in the derivative components with these coefficients certifies coefficientwise nonnegativity. The bounds above still apply to the number of component monomials. The existence of such a representation for a general signed target is a separate question.
+
+## Two direct identities before introducing carries
+
+For any $t>0$, write $S_t=\sum_{n\ge0}X^nY^{\lfloor nt\rfloor}$ and $T_t=\sum_{n\ge0}X^nY^{\lceil nt\rceil}$. Removing an integer part $b=\lfloor t\rfloor$ substitutes $(XY^b,Y)$ into the corresponding series at $t-b$. For $0<\theta<1$,
+
+```math
+\begin{aligned}
+(1-X)S_\theta(X,Y)&=1+(Y-1)\frac{T_{1/\theta}(Y,X)-1}{Y},\\[3pt]
+(1-X)T_\theta(X,Y)&=1+(Y-1)X S_{1/\theta}(Y,X).
+\end{aligned}
+```
+
+The floor first reaches level $m\ge1$ at $\lceil m/\theta\rceil$. The ceiling first reaches it at $1+\lfloor(m-1)/\theta\rfloor$. Each jump replaces $Y^{m-1}$ by $Y^m$, giving the displayed differences. The quotient by $Y$ is exact. This distinction also recovers all rational ties.
+
+## A bounded offset for affine reductions
+
+For an integer map $f(n)=\lfloor(an+b)/d\rfloor$, take $1\le a<d$, $|b|\le B$ and $K\ge\lceil B/(d-a)\rceil$. For each integer $|j|\le K$,
+
+```math
+f(n+j)-\lfloor an/d\rfloor=\left\lfloor\frac{(an\bmod d)+aj+b}{d}\right\rfloor\in[-K,K].
+```
+
+The numerator ranges from at least $-dK$ to at most $dK+d-1$. Taking the largest required $K$ works for a finite family of such maps. This bounds the offset around each unshifted quotient. It does not by itself bound the number of slope or intercept states in a continued-fraction reduction.
+
+See [Progression approximations](PROGRESSIONS.md) for an obstruction to replacing these recursive formulas by bounded sums of arithmetic progressions.

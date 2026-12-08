@@ -25,6 +25,10 @@ $$
 
 On the first upper interval, $[3/2,5/3)$, [KoaOkano](https://github.com/lefttosolve2/open-math-agents/blob/d110bfce22abf3ce17fc242b7173ac68d7136a90/proofs/oeis-a288233.lean#L84-L96) established positivity, strict increase and the Fibonacci lower bound. [Wentao Tan](https://hexagonmath.org/2612.00290v2) recovered the bound and proved the dominant-pole and ratio results. This paper covers the remaining upper intervals, the lower family accumulating at $4/3$, and all intervening gaps. It gives uniform Lambert $W$ estimates at both accumulation points and shows why translating the sign intervals above two fails.
 
+## Companion research
+
+The [jump recursions](REDUCTION.md) include a stopping rule, an analytic tail estimate, weighted positivity certificates and a bounded shift lemma. [Progression approximations](PROGRESSIONS.md) explains why a fixed number of ordinary arithmetic progressions cannot approximate the raw irrational jump indicator with sublinear total error. These are separate research notes.
+
 ## Hexagon submission
 
 [Hexagon 2612.00354v1](https://hexagonmath.org/2612.00354v1) is public. The [receipt](submissions/2612.00354v1.json) records its original review status on 3 December. The [exact submitted files](https://github.com/long-mathematics/reciprocal-floor-series/tree/4efbd8a449779110006cf55036b2781e2d7cf7ab) and [public PDF](https://hexagonmath.org/pdf/2612.00354v1) remain available.
@@ -33,12 +37,13 @@ The GitHub revision corrects prior credit following Tan’s v2 and links directl
 
 ## Reproduce the proof checks
 
-Run these commands from the repository root with Python 3.9 or newer. All three scripts use only the standard library.
+Run these commands from the repository root with Python 3.9 or newer. All four scripts use only the standard library.
 
 ```bash
 python3 verify.py
 python3 audit.py
 python3 check_reduction.py
+python3 check_weights.py
 ```
 
 | Check | Scope |
@@ -46,7 +51,8 @@ python3 check_reduction.py
 | [Original verifier](verify.py) | Five short periods, 18 exceptional cells, 490 rational slopes and the counterexample at $13/5$ |
 | [Independent arithmetic](audit.py) | Truncated geometric products and all 3,144 parameter cells through degree 100 |
 | [Jump recursions](check_reduction.py) | Total degree 32 at 489 rational slopes and five quadratic irrational slopes |
+| [Polynomial weights](check_weights.py) | Euler derivatives through order two, truncation and affine offset bounds |
 
-`make verify` runs all three and compares the results with the [saved output](verification.txt). The [audit](AUDIT.md) explains why the finite windows start infinite inductions and how the positive pole is isolated. To rebuild the PDF with LaTeXmk, run `make paper`.
+`make verify` runs all four and compares the results with the [saved output](verification.txt). The [audit](AUDIT.md) explains why the finite windows start infinite inductions and how the positive pole is isolated. To rebuild the PDF with LaTeXmk, run `make paper`.
 
 The manuscript is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its contribution statement records the human floor-trick idea, Codex’s role in the proof and writing, and the scope of human review.
