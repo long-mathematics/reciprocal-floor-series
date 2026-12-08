@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.88in,right=.88in,top=1.03in,bottom=1.04in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{teal}{HTML}{006D69}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\fancyhead[L]{\color{teal}\sffamily\small\bfseries RESEARCH NOTE\quad / \quad RECIPROCAL FLOOR SERIES}
+\fancyhead[R]{\color{ink}\sffamily\small 8 December 2026}
+\fancyfoot[L]{\sffamily\small\href{https://hexagonmath.org/2612.00354v1}{C. D. Long\enspace / \enspace 2612.00354v1}\qquad
+\href{https://hexagonmath.org/2612.00762v1}{W. Tan\enspace / \enspace 2612.00762v1}}
+\fancyfoot[R]{\sffamily\small\thepage\quad / \quad 3}
+\renewcommand{\footrulewidth}{0.4pt}
+\hypersetup{pdftitle={Kimberling's reciprocal floor series: comparison and endpoint ratios}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\heading}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\headline}[1]{{\fontsize{22}{25}\selectfont\bfseries\color{ink}#1}\par\vspace{2pt}}
+\newcommand{\T}{\href{https://hexagonmath.org/2612.00762v1}{Tan}}
+\newcommand{\Lo}{\href{https://hexagonmath.org/2612.00354v1}{Long}}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\headline{Kimberling's reciprocal floor series}
+\textbf{The classification on $[1,2)$ stands.} \T{} credits \Lo{} for both interval families and the ratio limits on them. In $\S2$ he uses Long's exclusions and persistent examples. The next two pages derive ratio results from the two papers. They are supplemental research, separate from both Hexagon versions.
+
+\heading{What the new paper changes}
+Both papers use $F_r(x)=\sum_{n\ge0}\lfloor(n+1)r\rfloor x^n$, $c_n=[x^n]1/F_r(x)$ and $a_n=(-1)^nc_n$. Write $r=M+\alpha$ with $M=\lfloor r\rfloor$. Admissibility means $a_n>0$ at \emph{every} index.
+
+\textbf{For $M=1$.} Long's Theorem 1 classifies all real slopes in the strip and gives a unique simple dominant pole throughout the admissible intervals. Tan's Theorem 7 decides signs at any rational slope. His Corollary 11 implies that every irrational slope in Long's intervals has a transcendental ratio limit. Long's two uniform Lambert $W$ estimates (Theorem 5) remain distinct results.
+
+\textbf{As $M$ grows.} Long's Proposition 6 proves persistence at $1/4$ and $1-1/(2k)$, $k\ge1$. Tan's Theorem 1 proves these are the \emph{only} fixed fractions admissible for infinitely many $M$. It gives right intervals of width at least $h_e/M$ at each fixed center $e$ for large $M$, and a sharp Hausdorff order $1/M$ after adjoining the accumulation point $1$ to the limiting set.
+
+\textbf{For $M=2$.} Tan's Theorem 4 splits the translate of Long's first upper interval at
+\[
+ r_m=2+\frac{2m+1}{3m+2},\qquad m=0,1,\ldots .
+\]
+The interval $[r_m,r_{m+1})$ is admissible exactly for even $m$. Thus $[5/2,13/5)$ passes, $[13/5,21/8)$ fails, and $[21/8,29/11)$ passes. Long's $a_9(13/5)=-959/1024$ is the first gap's left endpoint witness. A full interval description for each $M\ge2$ remains open.
+
+\textbf{Ratios in the gaps.} Tan's Corollary 16 gives convergence exactly when $F_r$ has an interior zero and a unique zero of highest multiplicity among the nearest zeros. Its reciprocal is the limit. At $7/6$, $a_3=0$ but ratios converge. On $[4/3,121/90)$ they diverge (Proposition 12). This criterion does not enumerate every interval of convergence.
+
+\heading{Exact checks}
+The published Long source matches \href{https://github.com/long-mathematics/reciprocal-floor-series/tree/4efbd8a449779110006cf55036b2781e2d7cf7ab}{the submitted commit} byte for byte. The later repository revision updates attribution and links. Both authors' finite checks passed, including Long's five rows and 18 cells and Tan's 314 first-cell intervals and three short-period rows. Comparing Tan's sign algorithm with the interval formulas gave the following counts for reduced slopes with denominator at most 40.
+\begin{center}\vspace{-5pt}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Range & Slopes & Admissible & Excluded & Disagreements\\\midrule
+$[1,2)$ &490&176&314&0\\
+$[5/2,8/3)$ &81&60&21&0\\\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-4pt}{\small These are exact rational tests. The all-real claims rely on the proofs. Codex assisted with this comparison, the deductions and code. This review does not independently verify every argument in Tan's paper.}
+\newpage
+\headline{Ratio limits near $8/3$}
+\textbf{Deduction from the two papers.} On every admissible cell of $[5/2,8/3)$ in Tan's Theorem 4, including at irrational slopes, $1/F_r$ has a unique simple pole of least modulus $-\rho$ with $0<\rho<1$. Put $\delta=8/3-r$. Uniformly through those cells as $\delta\downarrow0$,
+\[
+ \color{teal}
+ L(r)=\lim_{n\to\infty}\frac{c_{n+1}}{c_n}
+ =-\rho^{-1}=-1-3\delta W\!\left(\frac1{3\delta}\right)
+   +O\!\left(\delta^2\log^2(1/\delta)\right).
+\]
+Here $W$ is the positive inverse of $w\mapsto we^w$. The leading correction agrees with Long's lower family at $4/3$. This deduction uses Tan's positivity certificates and the arguments of Long's Lemma 2 and Theorem 5.
+
+\heading{The first cell}
+For $5/2\le r<13/5$, use Tan's Lemma 6. With $B=(1+z)^2F_r(-z)$, its certificate gives $PB=1-\lambda z+E$ on $|z|\le R=0.83$, with $\sum |[z^n]E|R^n<\lambda R-1$. On the circle $|1-\lambda z|\ge\lambda R-1$. By Rouch\'e, $PB$ has exactly one zero counting multiplicity in the disk. The same certificate gives $a_nR^n\ge(1+\varepsilon)a_{n-1}R^{n-1}$ for $n>50$ with $\varepsilon>0$. Thus $1/F_r(-z)$ has radius below $R$, so $B$ itself must have a zero there. It is simple and unique, and positivity puts it on the positive axis by Pringsheim's theorem.
+
+\heading{All other admissible cells}
+Let $m\ge2$ be even, $q=3m+2$, $h=q+2$ and $(3\delta)^{-1}=q+3v$, $0\le v<1$. In Tan's proof set
+\[
+ T=\frac1{1-z}-\frac{1-z}{2-z+z^2},\quad Y=(1+z^3)T,\quad G=1-z^hT/3,\quad
+ S=\frac{T(2/3-N)}G.
+\]
+Split $\sum_{k\ge2} z^{(k-1)q+3\lfloor kv\rfloor}$ into $E_+$ and $N$ according as $\lfloor kv\rfloor$ is even or odd. Tan proves that $T$ has positive coefficients and $S$ has nonnegative coefficients. His factorization gives
+\[
+ \frac1{F_r(-z)}=\frac{Y/G}{1-H},\qquad H=z^h(S+TE_+/G).
+\]
+Let $g\in(0,1)$ solve $g^hT(g)=3$. Then $1/G$ has nonnegative coefficients and is analytic for $|z|<g$. Since $0.89^{10}T(0.89)<3$ and $T(0.89)>9$, we have $g>0.89$, $T(g)>9$ and $g^q=3/(g^2T(g))<1/2$. Hence
+\[
+ N(g)\le\frac{g^{q+3}}{1-g^q}<\frac{6g}{T(g)}<\frac23 .
+\]
+Thus $S(x)\to+\infty$ as $x\uparrow g$. The support of $H$ contains $h,h+1$. Long's Lemma 2 gives a unique simple dominant pole $\rho<g$ for the signed series and the asserted ratio limit.
+
+\heading{Uniform asymptotics}
+As $q\to\infty$, $g^h T(g)=3$ forces $g\to1$, and $g^q=3/(g^2T(g))\to0$. The equation $1=\rho^h T(\rho)(1+E_+(\rho)-N(\rho))$ forces $\rho\to1$ uniformly since the tail is bounded by $\rho^q/(1-\rho^q)$. Using $(1-\rho)T(\rho)=1+O((1-\rho)^2)$ first gives $1-\rho\sim\rho^q$, then $1-\rho=\rho^q(1+O(1-\rho))$. For $y=-q\log\rho$ this gives $ye^y=q(1+O(y/q))$, hence $y=W(q)+O(\log q/q)$ by taking logs. Expand $e^{y/q}$ and use $q=(3\delta)^{-1}+O(1)$ to obtain the formula above.
+\newpage
+\headline{Ratio convergence at the endpoints}
+\textbf{Three parity tests.} At the left endpoints below, strict alternation and finite ratio convergence hold together exactly for even period $q$. This equivalence is specific to these families. For example, it fails at $7/6$. The calculation uses the earlier endpoint formulas together with Tan's Corollary 16.
+
+Write $A_r(z)=1/F_r(-z)$, $C=(1+z)^2$, and $w=(-z)^q$. For reduced $r=p/q$ with $q>1$, the floor increments repeat with period $q$. If
+\[
+ D(x)=\sum_{j=0}^{q-1}\big(\lfloor(j+1)r\rfloor-\lfloor jr\rfloor\big)x^j,
+ \quad\text{then}\quad A_r(z)=\frac{(1+z)(1-w)}{D(-z)} .
+\]
+A finite ratio limit requires a pole of $A_r$ on $(0,1)$. We rule this out for every odd $q$ below. The positive cases follow from the cited results.
+
+\heading{Upper endpoints at any integer part}
+For $M\ge1$ integral and $r=M+1-1/q$, Long's equation (4) has jumps at $jq$. Summing gives
+\[
+ A_r(z)=\frac{C(1-w)}{M-z-(M+1)w}.
+\]
+For odd $q$ the denominator is $M-z+(M+1)z^q>0$ on $(0,1)$. For even $q$ use Long's Proposition 6. At $M=1$, the growth factor $x=-L(r)>1$ satisfies $(x-1)x^{q-1}=2$. The following values are rounded to nine places.
+\begin{center}
+\begin{tabular}{@{}r r @{\hspace{38pt}}r r @{\hspace{38pt}}r r@{}}
+\toprule
+$q$ & $-L$ & $q$ & $-L$ & $q$ & $-L$\\\midrule
+2 & 2.000000000 & 10 & 1.256391805 & 1000 & 1.005856304\\
+4 & 1.543689013 & 100 & 1.040242890 & 10000 & 1.000784719\\\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Lower endpoints below $4/3$}
+For $m\ge1$, $q=3m+1$ and $r=(4m+1)/q$, set $v=0$ in Long's Lemma 3. The jump sum is $z^2w/(1-w)$, so
+\[
+ A_r(z)=\frac{C(1+z^3)(1-w)}{1-z^4-w(1+z^2+2z^3)} .
+\]
+When $q$ is odd, the denominator is positive on $(0,1)$. For even $q$, apply Long's Theorem~1 since $m$ is odd.
+
+\heading{Endpoints below $8/3$}
+For $m\ge0$, $q=3m+2$ and $r=2+(2m+1)/q$, Tan's Proposition 3 gives
+\[
+ A_r(z)=\frac{(1+z)(1+z^3)(1-w)}
+ {(1-z)(2-z+z^2)-w(2-3z+3z^2)} .
+\]
+Both quadratics are positive on the real axis, giving the odd case. Tan proves the even case at the endpoints. Page 2 extends the pole argument across the admitted intervals.
+
+\smallskip
+{\small\textbf{Checks.} The script \texttt{check\_endpoints.py} compares the three identities with the periodic jump polynomial in 480 endpoint checks and certifies the table by integer comparisons at both rounding boundaries. These finite checks supplement the proofs.}
+\end{document}

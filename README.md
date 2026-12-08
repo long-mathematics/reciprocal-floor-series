@@ -27,6 +27,8 @@ On the first upper interval, $[3/2,5/3)$, [KoaOkano](https://github.com/lefttoso
 
 ## Companion research
 
+The [comparison and ratio note](output/pdf/tan-comparison.pdf) ([source](tan-comparison.tex)) uses [Tan’s follow-up](https://hexagonmath.org/2612.00762v1). Tan classifies strict alternation on $[5/2,8/3)$ and gives a general criterion for ratio convergence. The note derives a unique simple dominant pole throughout the admitted intervals, including irrational slopes, and a uniform Lambert $W$ estimate as $r$ approaches $8/3$ from below. It also treats ratio convergence at three families of endpoints. These deductions use Tan’s results and the arguments in the original paper. They carry no claim of priority. Run `make comparison` to rebuild this separate PDF.
+
 The [jump recursions](REDUCTION.md) include a stopping rule, an analytic tail estimate, weighted positivity certificates and a bounded shift lemma. [Progression approximations](PROGRESSIONS.md) explains why a fixed number of ordinary arithmetic progressions cannot approximate the raw irrational jump indicator with sublinear total error. These are separate research notes.
 
 ## Hexagon submission
@@ -37,13 +39,14 @@ The GitHub revision corrects prior credit following Tan’s v2 and links directl
 
 ## Reproduce the proof checks
 
-Run these commands from the repository root with Python 3.9 or newer. All four scripts use only the standard library.
+Run these commands from the repository root with Python 3.9 or newer. All five scripts use only the standard library.
 
 ```bash
 python3 verify.py
 python3 audit.py
 python3 check_reduction.py
 python3 check_weights.py
+python3 check_endpoints.py
 ```
 
 | Check | Scope |
@@ -52,7 +55,25 @@ python3 check_weights.py
 | [Independent arithmetic](audit.py) | Truncated geometric products and all 3,144 parameter cells through degree 100 |
 | [Jump recursions](check_reduction.py) | Total degree 32 at 489 rational slopes and five quadratic irrational slopes |
 | [Polynomial weights](check_weights.py) | Euler derivatives through order two, truncation and affine offset bounds |
+| [Endpoint ratios](check_endpoints.py) | 480 polynomial comparisons, six certified nine-place values and the bounds at $89/100$ |
 
-`make verify` runs all four and compares the results with the [saved output](verification.txt). The [audit](AUDIT.md) explains why the finite windows start infinite inductions and how the positive pole is isolated. To rebuild the PDF with LaTeXmk, run `make paper`.
+`make verify` runs all five and compares the results with the [saved output](verification.txt). The [audit](AUDIT.md) explains why the finite windows start infinite inductions and how the positive pole is isolated. To rebuild the PDF with LaTeXmk, run `make paper`.
 
 The manuscript is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its contribution statement records the human floor-trick idea, Codex’s role in the proof and writing, and the scope of human review.
+
+### Optional comparison with Tan’s exact sign test
+
+Download [Tan’s v1 source archive](https://hexagonmath.org/src/2612.00762v1) and extract it outside this repository. Run the following command with the path to the extracted `anc` directory.
+
+```bash
+python3 compare_tan.py /path/to/anc
+```
+
+The [comparison script](compare_tan.py) checks the SHA-256 digest of Tan’s `rational_signs.py` before running that code. It compares all reduced slopes of denominator at most 40 in the two ranges with their respective interval formulas and checks each reported first failure by direct inversion. The extra 110 checks compare the center denominator polynomials for integer parts 1 through 10.
+
+| Range | Admitted | Excluded | Disagreements |
+| --- | ---: | ---: | ---: |
+| $[1,2)$ | 176 | 314 | 0 |
+| $[5/2,8/3)$ | 60 | 21 | 0 |
+
+The repository’s default verification runs offline without any third-party source. The submitted paper and the repository revision are separate from this comparison.

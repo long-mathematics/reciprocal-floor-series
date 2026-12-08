@@ -13,3 +13,6 @@ Four- and two-series reductions agree at five quadratic irrational slopes.
 Euler derivatives through order 2 agree at 450 nonterminal rational slopes.
 Derivative and truncation checks passed at five quadratic slopes through degree 32.
 Affine offsets checked for denominators 2 through 12 and intercepts -5 through 5.
+Endpoint polynomial identities passed at 400 upper, 40 lower and 40 Tan endpoints.
+Six upper endpoint ratio limits certified to nine decimal places.
+Exact bounds at 89/100 passed for the pole comparison near 8/3.
